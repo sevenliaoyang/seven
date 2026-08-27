@@ -1,3 +1,4 @@
+import { similarity } from "@/lib/similarity";
 import type { Locale, Term } from "@/lib/types";
 
 /**
@@ -708,6 +709,17 @@ export const searchTerms = (query: string, locale: Locale, ontologyFilter?: stri
         if (h.value === q) s = 1;
         else if (h.value.startsWith(q)) s = 0.85;
         else if (h.value.includes(q)) s = 0.65;
+        else {
+          // Typo recovery, mirroring the workbench normalizer: slide a window of
+          // the query's token count over the candidate string. Always scores
+          // below a literal match.
+          const queryTokens = q.split(/\s+/).filter(Boolean);
+          const valueTokens = h.value.split(/\s+/).filter(Boolean);
+          for (let i = 0; i + queryTokens.length <= valueTokens.length; i += 1) {
+            const sim = similarity(valueTokens.slice(i, i + queryTokens.length).join(" "), q);
+            if (sim >= 0.78) s = Math.max(s, sim * 0.6);
+          }
+        }
         if (s * h.weight > best) {
           best = s * h.weight;
           matchedOn = h.value;
