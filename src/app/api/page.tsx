@@ -125,22 +125,27 @@ export default function ApiPage() {
 
   return (
     <>
-      <PageHeader title={t("api.title")} subtitle={t("api.subtitle")} />
+      <PageHeader eyebrow={t("nav.groupOps")} title={t("api.title")} subtitle={t("api.subtitle")} />
 
       <Card className="animate-rise">
         <SectionHeader title={t("api.endpoints")} />
-        <ul className="divide-y" style={{ borderColor: "var(--border)" }}>
+        <ul className="-mx-2 divide-y" style={{ borderColor: "var(--border)" }}>
           {endpoints.map((e) => (
-            <li key={e.path} className="flex flex-wrap items-center gap-3 py-2.5">
-              <Badge tone={e.method === "GET" ? "accent" : "brand"}>{e.method}</Badge>
-              <code className="font-mono text-xs">{e.path}</code>
+            <li
+              key={e.path}
+              className="flex flex-wrap items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-[var(--surface-muted)]"
+            >
+              <Badge tone={e.method === "GET" ? "accent" : "brand"} className="w-12 justify-center">
+                {e.method}
+              </Badge>
+              <code className="font-mono text-[13px] font-medium">{e.path}</code>
               <span className="text-muted ml-auto text-xs">{locale === "zh" ? e.zh : e.en}</span>
             </li>
           ))}
         </ul>
       </Card>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <Card>
           <SectionHeader
             title={t("api.request")}

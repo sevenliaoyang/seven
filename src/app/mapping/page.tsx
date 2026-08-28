@@ -76,11 +76,12 @@ export default function MappingPage() {
   return (
     <>
       <PageHeader
+        eyebrow={t("nav.groupOps")}
         title={t("mapping.title")}
         subtitle={t("mapping.subtitle")}
         action={
           <Button
-            variant="ghost"
+            variant="secondary"
             size="sm"
             onClick={() => {
               setRecords(mappingRecords);
@@ -94,7 +95,7 @@ export default function MappingPage() {
         }
       />
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_330px]">
         <Card className="animate-rise">
           <SectionHeader title={t("mapping.inputTitle")} hint={t("mapping.inputHint")} />
           <textarea
@@ -102,10 +103,10 @@ export default function MappingPage() {
             onChange={(e) => setInput(e.target.value)}
             rows={8}
             spellCheck={false}
-            className="hairline scrollbar-slim focus-ring w-full resize-y rounded-xl border p-3 font-mono text-xs leading-relaxed outline-none"
-            style={{ backgroundColor: "var(--surface-muted)" }}
+            className="hairline scrollbar-slim focus-ring w-full resize-y rounded-2xl border p-4 font-mono text-xs leading-relaxed outline-none focus:border-[var(--color-brand-400)]"
+            style={{ backgroundColor: "var(--surface-sunken)" }}
           />
-          <div className="mt-3 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button variant="primary" onClick={run} disabled={running}>
               {running ? t("action.running") : t("action.runNormalization")}
             </Button>
@@ -117,20 +118,22 @@ export default function MappingPage() {
 
         <Card className="animate-rise">
           <SectionHeader title={t("mapping.autoThreshold")} hint={t("mapping.thresholdHint")} />
-          <div className="flex items-center gap-3">
-            <input
-              type="range"
-              min={0.5}
-              max={0.99}
-              step={0.01}
-              value={threshold}
-              onChange={(e) => setThreshold(Number(e.target.value))}
-              className="accent-brand-600 w-full"
-              aria-label={t("mapping.autoThreshold")}
-            />
-            <span className="w-10 shrink-0 text-right font-mono text-sm tabular-nums">
-              {threshold.toFixed(2)}
-            </span>
+          <p className="mb-3 text-[34px] leading-none font-semibold tabular-nums">
+            {threshold.toFixed(2)}
+          </p>
+          <input
+            type="range"
+            min={0.5}
+            max={0.99}
+            step={0.01}
+            value={threshold}
+            onChange={(e) => setThreshold(Number(e.target.value))}
+            className="accent-brand-600 h-1.5 w-full cursor-pointer"
+            aria-label={t("mapping.autoThreshold")}
+          />
+          <div className="text-muted mt-1.5 flex justify-between font-mono text-[10px] tabular-nums">
+            <span>0.50</span>
+            <span>0.99</span>
           </div>
 
           {batchStats ? (
@@ -163,27 +166,28 @@ export default function MappingPage() {
                 <Meter value={batchStats.unresolved / batchStats.total} tone="danger" />
               </div>
             </dl>
-          ) : (
-            <p className="text-muted mt-5 text-xs leading-relaxed">{t("mapping.inputHint")}</p>
-          )}
+          ) : null}
         </Card>
       </div>
 
       {batch ? (
-        <Card className="animate-rise mt-4" padded={false}>
-          <div className="hairline flex items-center justify-between border-b px-5 py-3.5">
-            <h2 className="text-sm font-semibold">{t("mapping.batchResult")}</h2>
+        <Card className="animate-rise mt-5" padded={false}>
+          <div className="hairline flex items-center justify-between border-b px-6 py-4">
+            <h2 className="text-[15px] font-semibold">{t("mapping.batchResult")}</h2>
             <Badge tone="muted">JOB-5522 · {formatNumber(batch.length)}</Badge>
           </div>
           <div className="scrollbar-slim overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-muted text-left text-[11px]">
-                  <th className="px-5 py-2 font-medium">{t("mapping.inputTitle")}</th>
-                  <th className="px-3 py-2 font-medium">{t("mapping.selectedTarget")}</th>
-                  <th className="px-3 py-2 font-medium">{t("common.method")}</th>
-                  <th className="px-3 py-2 font-medium">{t("common.confidence")}</th>
-                  <th className="px-5 py-2 font-medium">{t("mapping.queue")}</th>
+                <tr
+                  className="text-muted text-left text-[10px] font-semibold tracking-[0.1em] uppercase"
+                  style={{ backgroundColor: "var(--surface-sunken)" }}
+                >
+                  <th className="px-6 py-2.5 font-semibold">{t("mapping.inputTitle")}</th>
+                  <th className="px-3 py-2.5 font-semibold">{t("mapping.selectedTarget")}</th>
+                  <th className="px-3 py-2.5 font-semibold">{t("common.method")}</th>
+                  <th className="px-3 py-2.5 font-semibold">{t("common.confidence")}</th>
+                  <th className="px-6 py-2.5 font-semibold">{t("mapping.queue")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y" style={{ borderColor: "var(--border)" }}>
@@ -195,30 +199,28 @@ export default function MappingPage() {
                       ? "auto_accepted"
                       : "needs_review";
                   return (
-                    <tr key={row.raw} className="hover:bg-[var(--surface-muted)]">
-                      <td className="px-5 py-2.5 font-mono text-xs">{row.raw}</td>
-                      <td className="px-3 py-2.5">
+                    <tr key={row.raw} className="transition-colors hover:bg-[var(--surface-muted)]">
+                      <td className="px-6 py-3 font-mono text-xs">{row.raw}</td>
+                      <td className="px-3 py-3">
                         {top ? (
                           <Link
                             href={termHref(top.term.id, top.term.ontology)}
                             className="hover:underline"
                           >
                             <span className="block">{tx(top.term.label)}</span>
-                            <code className="text-muted font-mono text-[11px]">
-                              {top.term.id}
-                            </code>
+                            <code className="text-muted font-mono text-[11px]">{top.term.id}</code>
                           </Link>
                         ) : (
                           <span className="text-muted text-xs">{t("mapping.unresolved")}</span>
                         )}
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="px-3 py-3">
                         {top ? <MethodBadge method={top.method} /> : "—"}
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-xs tabular-nums">
+                      <td className="px-3 py-3 font-mono text-xs font-medium tabular-nums">
                         {top ? top.score.toFixed(2) : "—"}
                       </td>
-                      <td className="px-5 py-2.5">
+                      <td className="px-6 py-3">
                         <DecisionBadge decision={decision} />
                       </td>
                     </tr>
@@ -230,7 +232,7 @@ export default function MappingPage() {
         </Card>
       ) : null}
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-5 sm:grid-cols-3">
         <StatTile
           label={t("decision.needs_review")}
           value={formatNumber(records.filter((r) => r.decision === "needs_review").length)}
@@ -248,7 +250,7 @@ export default function MappingPage() {
         />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-8">
         <SectionHeader
           title={t("mapping.queue")}
           action={
@@ -269,7 +271,7 @@ export default function MappingPage() {
         {filtered.length === 0 ? (
           <EmptyState title={t("common.noResults")} />
         ) : (
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {filtered.map((record) => {
               const chosen = selectedCandidate[record.id] ?? record.candidates[0]?.termId;
               return (
@@ -294,10 +296,18 @@ export default function MappingPage() {
                     </div>
                     {record.decision === "needs_review" ? (
                       <div className="flex gap-2">
-                        <Button variant="primary" size="sm" onClick={() => decide(record, "accepted")}>
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={() => decide(record, "accepted")}
+                        >
                           {t("action.accept")}
                         </Button>
-                        <Button variant="danger" size="sm" onClick={() => decide(record, "rejected")}>
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={() => decide(record, "rejected")}
+                        >
                           {t("action.reject")}
                         </Button>
                       </div>
@@ -316,13 +326,16 @@ export default function MappingPage() {
                         <li key={c.termId}>
                           <button
                             onClick={() =>
-                              setSelectedCandidate((prev) => ({ ...prev, [record.id]: c.termId }))
+                              setSelectedCandidate((prev) => ({
+                                ...prev,
+                                [record.id]: c.termId,
+                              }))
                             }
                             className={cn(
-                              "hairline w-full rounded-xl border p-3 text-left transition-colors",
+                              "hairline w-full rounded-2xl border p-4 text-left transition-all",
                               active
-                                ? "border-brand-400 bg-brand-50/60 dark:bg-brand-900/25"
-                                : "hover:bg-[var(--surface-muted)]",
+                                ? "border-brand-400 bg-brand-50/70 shadow-[0_0_0_3px_rgba(56,192,150,.12)] dark:bg-brand-500/10"
+                                : "hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]",
                             )}
                           >
                             <div className="flex flex-wrap items-center gap-2">
@@ -371,7 +384,8 @@ export default function MappingPage() {
       {toast ? (
         <div
           role="status"
-          className="surface animate-rise fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2.5 text-sm"
+          className="animate-rise fixed bottom-7 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 py-3 text-sm font-medium text-white"
+          style={{ backgroundColor: "#111827", boxShadow: "var(--shadow-pop)" }}
         >
           {toast}
         </div>

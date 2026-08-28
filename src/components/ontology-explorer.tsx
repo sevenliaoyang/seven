@@ -9,7 +9,17 @@ import { mappingRecords } from "@/lib/data/mappings";
 import { useI18n } from "@/lib/i18n";
 import { termHref } from "@/lib/slug";
 import type { Term } from "@/lib/types";
-import { Badge, Button, Card, Dot, EmptyState, KeyValue, PageHeader, SectionHeader, cn } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  Dot,
+  EmptyState,
+  KeyValue,
+  PageHeader,
+  SectionHeader,
+  cn,
+} from "@/components/ui";
 import { CurationBadge, DecisionBadge, LicenseBadge, StatusBadge } from "@/components/labels";
 
 function TreeNode({
@@ -37,9 +47,11 @@ function TreeNode({
       <div
         className={cn(
           "group flex items-center gap-1 rounded-lg pr-2 transition-colors",
-          isSelected ? "bg-brand-50 dark:bg-brand-900/35" : "hover:bg-[var(--surface-muted)]",
+          isSelected
+            ? "bg-brand-50 ring-brand-200 ring-1 ring-inset dark:bg-brand-500/15 dark:ring-brand-400/25"
+            : "hover:bg-[var(--surface-muted)]",
         )}
-        style={{ paddingLeft: depth * 14 }}
+        style={{ paddingLeft: depth * 16 + 2 }}
       >
         {children.length > 0 ? (
           <button
@@ -118,8 +130,7 @@ export function OntologyExplorer({
     return next;
   }, [roots, selectedTermId, overrides]);
 
-  const toggle = (id: string) =>
-    setOverrides((prev) => ({ ...prev, [id]: !expanded.has(id) }));
+  const toggle = (id: string) => setOverrides((prev) => ({ ...prev, [id]: !expanded.has(id) }));
 
   const setAll = (open: boolean) =>
     setOverrides(Object.fromEntries(allIds.map((id) => [id, open])));
@@ -135,6 +146,7 @@ export function OntologyExplorer({
   return (
     <>
       <PageHeader
+        eyebrow={`${ontology.id} · ${tx(ontology.domain)}`}
         title={tx(ontology.name)}
         subtitle={tx(ontology.description)}
         action={
@@ -148,7 +160,7 @@ export function OntologyExplorer({
         }
       />
 
-      <div className="mb-4 flex flex-wrap gap-1.5">
+      <div className="mb-5 flex flex-wrap gap-2">
         {ontologies
           .filter((o) => o.termCount > 0)
           .map((o) => (
@@ -156,10 +168,10 @@ export function OntologyExplorer({
               key={o.id}
               href={`/ontologies/${o.id}`}
               className={cn(
-                "hairline focus-ring inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors",
+                "hairline focus-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                 o.id === ontologyId
-                  ? "border-transparent bg-brand-600 text-white"
-                  : "hover:bg-[var(--surface-muted)]",
+                  ? "border-transparent bg-brand-600 text-white shadow-[0_1px_2px_rgba(6,130,100,.4)]"
+                  : "surface hover:border-[var(--border-strong)]",
               )}
             >
               <Dot color={o.id === ontologyId ? "#ffffff" : o.accent} />
@@ -168,10 +180,13 @@ export function OntologyExplorer({
           ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(280px,380px)_1fr]">
-        <Card padded={false} className="animate-rise overflow-hidden">
-          <div className="hairline flex items-center justify-between gap-2 border-b px-4 py-3">
-            <h2 className="text-sm font-semibold">{t("ontologies.browserTitle")}</h2>
+      <div className="grid gap-5 lg:grid-cols-[minmax(280px,380px)_1fr]">
+        <Card padded={false} className="animate-rise sticky top-20 self-start overflow-hidden">
+          <div
+            className="hairline flex items-center justify-between gap-2 border-b px-4 py-3"
+            style={{ backgroundColor: "var(--surface-sunken)" }}
+          >
+            <h2 className="text-[13px] font-semibold">{t("ontologies.browserTitle")}</h2>
             <div className="flex gap-1">
               <Button size="sm" variant="ghost" onClick={() => setAll(true)}>
                 {t("action.expandAll")}
@@ -198,7 +213,7 @@ export function OntologyExplorer({
           </div>
         </Card>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {!selected ? (
             <Card>
               <EmptyState title={t("common.selectTerm")} hint={t("search.hint")} />
@@ -209,15 +224,16 @@ export function OntologyExplorer({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-lg font-semibold tracking-tight">
-                        {tx(selected.label)}
-                      </h2>
+                      <h2 className="text-[22px] font-semibold">{tx(selected.label)}</h2>
                       <CurationBadge curation={selected.curation} />
                     </div>
                     <p className="text-muted mt-1 text-sm">{selected.label[otherLocale]}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <code className="hairline rounded-md border px-2 py-1 font-mono text-xs">
+                    <code
+                      className="hairline rounded-lg border px-2.5 py-1.5 font-mono text-xs"
+                      style={{ backgroundColor: "var(--surface-sunken)" }}
+                    >
                       {selected.id}
                     </code>
                     <Button
@@ -276,7 +292,7 @@ export function OntologyExplorer({
                 </dl>
               </Card>
 
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-5 md:grid-cols-2">
                 <Card>
                   <SectionHeader title={t("common.parents")} />
                   {selected.parents.length === 0 ? (
@@ -290,7 +306,7 @@ export function OntologyExplorer({
                           <li key={p}>
                             <Link
                               href={termHref(parent.id, parent.ontology)}
-                              className="hairline flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] hover:bg-[var(--surface-muted)]"
+                              className="hairline flex items-center gap-2 rounded-xl border px-3 py-2 text-[13px] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]"
                             >
                               <span className="truncate">{tx(parent.label)}</span>
                               <code className="text-muted ml-auto shrink-0 font-mono text-[10px]">
@@ -314,7 +330,7 @@ export function OntologyExplorer({
                         <li key={c.id}>
                           <button
                             onClick={() => router.push(termHref(c.id, c.ontology))}
-                            className="hairline flex w-full items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[13px] hover:bg-[var(--surface-muted)]"
+                            className="hairline flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-[13px] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]"
                           >
                             <span className="truncate">{tx(c.label)}</span>
                             <code className="text-muted ml-auto shrink-0 font-mono text-[10px]">

@@ -18,48 +18,57 @@ export default function GovernancePage() {
 
   return (
     <>
-      <PageHeader title={t("governance.title")} subtitle={t("governance.subtitle")} />
+      <PageHeader
+        eyebrow={t("nav.groupOps")}
+        title={t("governance.title")}
+        subtitle={t("governance.subtitle")}
+      />
 
       <Card className="animate-rise">
         <SectionHeader title={t("governance.deltas")} />
-        <div className="scrollbar-slim -mx-5 overflow-x-auto px-5">
+        <div className="scrollbar-slim -mx-6 overflow-x-auto px-6">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-muted text-left text-[11px]">
-                <th className="py-2 pr-4 font-medium">{t("nav.ontologies")}</th>
-                <th className="py-2 pr-4 font-medium">{t("common.version")}</th>
-                <th className="py-2 pr-4 font-medium">{t("governance.added")}</th>
-                <th className="py-2 pr-4 font-medium">{t("governance.obsoleted")}</th>
-                <th className="py-2 pr-4 font-medium">{t("governance.relabelled")}</th>
-                <th className="py-2 pr-4 font-medium">{t("governance.merged")}</th>
-                <th className="py-2 pr-4 font-medium">{t("common.reviewer")}</th>
-                <th className="py-2 font-medium">{t("common.updated")}</th>
+              <tr className="text-muted hairline border-b text-left text-[10px] font-semibold tracking-[0.1em] uppercase">
+                <th className="py-2.5 pr-4 font-semibold">{t("nav.ontologies")}</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("common.version")}</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("governance.added")}</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("governance.obsoleted")}</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("governance.relabelled")}</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("governance.merged")}</th>
+                <th className="py-2.5 pr-4 font-semibold">{t("common.reviewer")}</th>
+                <th className="py-2.5 font-semibold">{t("common.updated")}</th>
               </tr>
             </thead>
             <tbody className="divide-y" style={{ borderColor: "var(--border)" }}>
               {versionDeltas.map((d) => {
                 const ont = ontologyById(d.ontology);
                 return (
-                  <tr key={`${d.ontology}-${d.to}`}>
-                    <td className="py-2.5 pr-4">
+                  <tr
+                    key={`${d.ontology}-${d.to}`}
+                    className="transition-colors hover:bg-[var(--surface-muted)]"
+                  >
+                    <td className="py-3 pr-4 font-medium">
                       <span className="flex items-center gap-2">
                         {ont ? <Dot color={ont.accent} /> : null}
                         {ont ? tx(ont.name) : d.ontology}
                       </span>
                     </td>
-                    <td className="py-2.5 pr-4 font-mono text-xs">
+                    <td className="py-3 pr-4 font-mono text-xs">
                       {d.from} → {d.to}
                     </td>
-                    <td className="text-brand-600 dark:text-brand-300 py-2.5 pr-4 font-mono tabular-nums">
+                    <td className="text-brand-600 dark:text-brand-300 py-3 pr-4 font-mono font-medium tabular-nums">
                       +{formatNumber(d.added)}
                     </td>
-                    <td className="py-2.5 pr-4 font-mono tabular-nums text-rose-600 dark:text-rose-300">
+                    <td className="py-3 pr-4 font-mono font-medium tabular-nums text-rose-600 dark:text-rose-300">
                       −{formatNumber(d.obsoleted)}
                     </td>
-                    <td className="py-2.5 pr-4 font-mono tabular-nums">{formatNumber(d.relabelled)}</td>
-                    <td className="py-2.5 pr-4 font-mono tabular-nums">{formatNumber(d.merged)}</td>
-                    <td className="py-2.5 pr-4 text-xs">{d.reviewedBy}</td>
-                    <td className="text-muted py-2.5 font-mono text-[11px]">
+                    <td className="py-3 pr-4 font-mono tabular-nums">
+                      {formatNumber(d.relabelled)}
+                    </td>
+                    <td className="py-3 pr-4 font-mono tabular-nums">{formatNumber(d.merged)}</td>
+                    <td className="py-3 pr-4 text-xs">{d.reviewedBy}</td>
+                    <td className="text-muted py-3 font-mono text-[11px]">
                       {formatDateTime(d.at)}
                     </td>
                   </tr>
@@ -70,10 +79,10 @@ export default function GovernancePage() {
         </div>
       </Card>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-5 grid gap-5 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <SectionHeader title={t("governance.audit")} />
-          <ol className="relative space-y-4 pl-5">
+          <ol className="relative space-y-5 pl-5">
             <span
               aria-hidden
               className="absolute top-1 bottom-1 left-[5px] w-px"
@@ -106,11 +115,13 @@ export default function GovernancePage() {
         <Card>
           <SectionHeader title={t("governance.release")} hint={t("governance.releaseHint")} />
           <div
-            className="hairline rounded-xl border p-4"
-            style={{ backgroundColor: "var(--surface-muted)" }}
+            className="hairline rounded-2xl border p-5"
+            style={{ backgroundColor: "var(--surface-sunken)" }}
           >
-            <p className="font-mono text-sm font-semibold">release/v2026.08</p>
-            <ul className="text-muted mt-3 space-y-1.5 font-mono text-[11px]">
+            <p className="text-brand-700 dark:text-brand-300 font-mono text-sm font-semibold">
+              release/v2026.08
+            </p>
+            <ul className="text-muted mt-4 space-y-2 font-mono text-[11px]">
               <li>MONDO 2026-07-01</li>
               <li>CHEBI 241</li>
               <li>HP 2026-05-20</li>
@@ -118,7 +129,7 @@ export default function GovernancePage() {
               <li>rules/normalizer 4.2.1</li>
               <li>threshold auto_accept = 0.85</li>
             </ul>
-            <p className="text-muted hairline mt-3 border-t pt-3 text-[11px]">
+            <p className="text-muted hairline mt-4 border-t pt-4 font-mono text-[11px]">
               sha256:9f21c4…e0b7 · m.iwata
             </p>
           </div>

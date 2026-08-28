@@ -1,58 +1,78 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --font-sans:
+    var(--font-inter), "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: var(--font-mono-jet), "SFMono-Regular", ui-monospace, Menlo, monospace;
 
-  --color-ink-50: #f6f8fb;
-  --color-ink-100: #eef2f7;
-  --color-ink-200: #e0e6ef;
-  --color-ink-300: #c6d0de;
-  --color-ink-400: #94a3b8;
-  --color-ink-500: #64748b;
-  --color-ink-600: #475569;
-  --color-ink-700: #334155;
-  --color-ink-800: #1d2739;
-  --color-ink-900: #131a29;
-  --color-ink-950: #0b0f1a;
+  --color-ink-50: #f7f9fc;
+  --color-ink-100: #eef1f7;
+  --color-ink-200: #e2e7f0;
+  --color-ink-300: #c8d1e0;
+  --color-ink-400: #97a3b8;
+  --color-ink-500: #667389;
+  --color-ink-600: #4a5568;
+  --color-ink-700: #333d4f;
+  --color-ink-800: #1c2434;
+  --color-ink-900: #111827;
+  --color-ink-950: #080b12;
 
-  --color-brand-50: #eefbf6;
-  --color-brand-100: #d3f5e8;
-  --color-brand-200: #a8ebd3;
-  --color-brand-300: #71dab8;
-  --color-brand-400: #3cc19a;
-  --color-brand-500: #17a67f;
-  --color-brand-600: #0c8567;
-  --color-brand-700: #0b6a54;
-  --color-brand-800: #0b5444;
-  --color-brand-900: #094639;
+  --color-brand-50: #ecfbf5;
+  --color-brand-100: #d0f5e6;
+  --color-brand-200: #a4ead0;
+  --color-brand-300: #6dd9b4;
+  --color-brand-400: #38c096;
+  --color-brand-500: #12a37c;
+  --color-brand-600: #068264;
+  --color-brand-700: #056751;
+  --color-brand-800: #075242;
+  --color-brand-900: #074437;
 
-  --color-accent-400: #7c9cff;
+  --color-accent-300: #a5b8ff;
+  --color-accent-400: #7f99ff;
   --color-accent-500: #5b7cfa;
-  --color-accent-600: #4361e0;
+  --color-accent-600: #4160dd;
 }
 
 :root {
   --surface: #ffffff;
-  --surface-muted: #f6f8fb;
+  --surface-muted: #f3f5f9;
   --surface-raised: #ffffff;
-  --border: #e5eaf1;
-  --border-strong: #d3dbe6;
-  --text: #131a29;
-  --text-muted: #5b6b82;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --surface-sunken: #eef1f6;
+  --sidebar: #ffffff;
+  --border: #e6eaf1;
+  --border-strong: #d2d9e5;
+  --text: #111827;
+  --text-muted: #5d6b81;
+  --shadow-card: 0 1px 1px rgb(16 24 40 / 0.03), 0 1px 3px rgb(16 24 40 / 0.04);
+  --shadow-lift: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 28px -14px rgb(16 24 40 / 0.22);
+  --shadow-pop: 0 24px 60px -20px rgb(16 24 40 / 0.35);
+  --page-glow: radial-gradient(
+    900px 420px at 12% -6%,
+    color-mix(in srgb, var(--color-brand-300) 26%, transparent),
+    transparent 70%
+  );
 }
 
 .dark {
-  --surface: #0b0f1a;
-  --surface-muted: #111827;
-  --surface-raised: #141c2b;
-  --border: #23304a;
-  --border-strong: #31415f;
-  --text: #e8eef8;
-  --text-muted: #94a6c0;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --surface: #080b12;
+  --surface-muted: #0c111c;
+  --surface-raised: #111827;
+  --surface-sunken: #0a0f19;
+  --sidebar: #0a0f19;
+  --border: #1e293c;
+  --border-strong: #2c3b56;
+  --text: #e9eef8;
+  --text-muted: #92a2bb;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 40px -20px rgb(0 0 0 / 0.85);
+  --shadow-pop: 0 30px 70px -24px rgb(0 0 0 / 0.9);
+  --page-glow: radial-gradient(
+    900px 420px at 12% -6%,
+    color-mix(in srgb, var(--color-brand-500) 20%, transparent),
+    transparent 70%
+  );
 }
 
 @layer base {
@@ -66,9 +86,20 @@
 
   body {
     background-color: var(--surface-muted);
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
     color: var(--text);
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.021em;
   }
 
   ::selection {
@@ -100,6 +131,38 @@
   outline-color: var(--color-brand-500);
 }
 
+/* Cards that respond to pointer interaction. */
+.lift {
+  transition:
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.lift:hover {
+  box-shadow: var(--shadow-lift);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+/* Hairline gradient along the top edge of a hero card. */
+.edge-glow {
+  position: relative;
+}
+
+.edge-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-brand-400) 60%, transparent),
+    transparent
+  );
+}
+
 .scrollbar-slim::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -117,7 +180,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -126,7 +189,7 @@
 }
 
 .animate-rise {
-  animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes shimmer {
