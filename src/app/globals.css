@@ -1,1 +1,199 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans:
+    var(--font-inter), "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: var(--font-mono-jet), "SFMono-Regular", ui-monospace, Menlo, monospace;
+
+  --color-ink-50: #f7f9fc;
+  --color-ink-100: #eef1f7;
+  --color-ink-200: #e2e7f0;
+  --color-ink-300: #c8d1e0;
+  --color-ink-400: #97a3b8;
+  --color-ink-500: #667389;
+  --color-ink-600: #4a5568;
+  --color-ink-700: #333d4f;
+  --color-ink-800: #1c2434;
+  --color-ink-900: #111827;
+  --color-ink-950: #080b12;
+
+  --color-brand-50: #ecfbf5;
+  --color-brand-100: #d0f5e6;
+  --color-brand-200: #a4ead0;
+  --color-brand-300: #6dd9b4;
+  --color-brand-400: #38c096;
+  --color-brand-500: #12a37c;
+  --color-brand-600: #068264;
+  --color-brand-700: #056751;
+  --color-brand-800: #075242;
+  --color-brand-900: #074437;
+
+  --color-accent-300: #a5b8ff;
+  --color-accent-400: #7f99ff;
+  --color-accent-500: #5b7cfa;
+  --color-accent-600: #4160dd;
+}
+
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f3f5f9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eef1f6;
+  --sidebar: #ffffff;
+  --border: #e6eaf1;
+  --border-strong: #d2d9e5;
+  --text: #111827;
+  --text-muted: #5d6b81;
+  --shadow-card: 0 1px 1px rgb(16 24 40 / 0.03), 0 1px 3px rgb(16 24 40 / 0.04);
+  --shadow-lift: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 28px -14px rgb(16 24 40 / 0.22);
+  --shadow-pop: 0 24px 60px -20px rgb(16 24 40 / 0.35);
+  --page-glow: radial-gradient(
+    900px 420px at 12% -6%,
+    color-mix(in srgb, var(--color-brand-300) 26%, transparent),
+    transparent 70%
+  );
+}
+
+.dark {
+  --surface: #080b12;
+  --surface-muted: #0c111c;
+  --surface-raised: #111827;
+  --surface-sunken: #0a0f19;
+  --sidebar: #0a0f19;
+  --border: #1e293c;
+  --border-strong: #2c3b56;
+  --text: #e9eef8;
+  --text-muted: #92a2bb;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 40px -20px rgb(0 0 0 / 0.85);
+  --shadow-pop: 0 30px 70px -24px rgb(0 0 0 / 0.9);
+  --page-glow: radial-gradient(
+    900px 420px at 12% -6%,
+    color-mix(in srgb, var(--color-brand-500) 20%, transparent),
+    transparent 70%
+  );
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--surface-muted);
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.021em;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-ink-900);
+  }
+}
+
+@utility surface {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+@utility text-muted {
+  color: var(--text-muted);
+}
+
+@utility hairline {
+  border-color: var(--border);
+}
+
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus-ring:focus-visible {
+  outline-color: var(--color-brand-500);
+}
+
+/* Cards that respond to pointer interaction. */
+.lift {
+  transition:
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.lift:hover {
+  box-shadow: var(--shadow-lift);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+/* Hairline gradient along the top edge of a hero card. */
+.edge-glow {
+  position: relative;
+}
+
+.edge-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-brand-400) 60%, transparent),
+    transparent
+  );
+}
+
+.scrollbar-slim::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-slim::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+.scrollbar-slim::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
